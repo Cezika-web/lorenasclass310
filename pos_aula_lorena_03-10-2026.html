@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Lorena — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff;
+    }
+
+    .row-student{
+      background:#e8f7ef;
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Listening e expressões para eventos</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Lorena &nbsp;•&nbsp;
+            <strong>Data:</strong> 03/10/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            Resumo da aula com revisão de expressões, prática de listening sobre eventos e correções para ganhar mais precisão ao falar e entender inglês.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              Na aula, revisamos expressões vistas anteriormente em um texto sobre <strong>eventos e preferências</strong>, com foco em estruturas úteis para conversas do dia a dia. Retomamos expressões como <em>huge fan</em>, <em>kind of</em>, <em>live</em>, <em>right around the corner</em>, <em>that’s not for me</em>, <em>in the mood for</em>, <em>that’s more my style</em> e <em>I’m in</em>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Também trabalhamos a diferença entre <strong>traduzir palavra por palavra</strong> e entender o <strong>contexto real</strong>. Um ponto importante foi perceber que <em>right</em> nem sempre significa “direita”, como em <em>right around the corner</em>, que nesse contexto quer dizer algo como “logo ali / bem virando a esquina”.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Na parte de produção oral, praticamos frases com <em>kind of</em>, entendendo que essa expressão costuma funcionar melhor com adjetivos ou para suavizar opiniões, como em <em>I kind of like studying</em>. Também houve correção de estruturas ligadas a preferências, como <em>I’m in the mood for sleep</em> e respostas mais naturais para falar sobre horários e tipos de eventos.
+            </p>
+            <p style="margin:0;">
+              Na parte de <strong>listening</strong>, o foco foi identificar <strong>tipo de evento, local, dia e horário</strong> em pequenos diálogos. Você conseguiu captar várias informações principais, mas a aula mostrou que ainda vale praticar bastante a escuta de detalhes, principalmente quando o áudio está mais rápido. O trabalho com repetição ajudou a confirmar respostas como <em>bookstore</em>, <em>talk</em>, <em>concert</em>, <em>Saturday</em> e <em>at the park</em>.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>in the mood for</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) estar com vontade de / estar a fim de</em><br>
+                <small>I’m in the mood for music.</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>talk</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) palestra / conversa sobre um tema</em><br>
+                <small>She is giving a talk tonight.</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Expressões e palavras trabalhadas</h3>
+            <ul>
+              <li><strong>huge fan</strong> – grande fã</li>
+              <li><strong>kind of</strong> – mais ou menos / um pouco / meio que</li>
+              <li><strong>live</strong> – ao vivo</li>
+              <li><strong>right around the corner</strong> – logo ali / bem virando a esquina</li>
+              <li><strong>that’s not for me</strong> – isso não é para mim</li>
+              <li><strong>in the mood for</strong> – estar com vontade de / estar a fim de</li>
+              <li><strong>that’s more my style</strong> – isso combina mais comigo / isso é mais o meu estilo</li>
+              <li><strong>way past my bedtime</strong> – muito depois do horário em que eu costumo dormir</li>
+              <li><strong>I’m in</strong> – eu topo</li>
+              <li><strong>bookstore</strong> – livraria</li>
+              <li><strong>concert</strong> – concerto / show</li>
+              <li><strong>classical music concert</strong> – concerto de música clássica</li>
+              <li><strong>late-night movie</strong> – sessão de cinema tarde da noite</li>
+              <li><strong>rock concert</strong> – show de rock</li>
+              <li><strong>play</strong> – peça de teatro</li>
+              <li><strong>basketball game</strong> – jogo de basquete</li>
+              <li><strong>dance show</strong> – show de dança</li>
+              <li><strong>talk about</strong> – palestra / conversa sobre</li>
+              <li><strong>photographer</strong> – fotógrafa / fotógrafo</li>
+              <li><strong>new book</strong> – livro novo</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>I kind of like studying.</li>
+              <li>That’s not for me.</li>
+              <li>That’s more my style.</li>
+              <li>I’m in the mood for sleep.</li>
+              <li>I’m in.</li>
+              <li>She is giving a talk about her new book.</li>
+              <li>I love her photos.</li>
+              <li>There is a concert in Franklin Park on Saturday.</li>
+              <li>The talk is at nine thirty.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong>❌ I like kind of of studying</strong> → <strong>✅ I kind of like studying</strong><br>O <em>kind of</em> entra antes do verbo principal para suavizar a ideia.</li>
+              <li><strong>❌ Brazilian is funnier...</strong> não apareceu nesta aula, mas o mesmo cuidado vale aqui com estruturas completas: procure sempre montar a frase inteira, não só a palavra-chave.</li>
+              <li><strong>❌ right = direita</strong> → <strong>✅ right around the corner = logo ali / bem virando a esquina</strong><br>Nesta expressão, <em>right</em> reforça a ideia, não indica direção.</li>
+              <li><strong>❌ in the middle for</strong> → <strong>✅ in the mood for</strong><br>Essa expressão significa “estar com vontade de / estar a fim de”.</li>
+              <li><strong>❌ I am the mood for sleep</strong> → <strong>✅ I am in the mood for sleep</strong><br>Faltava a preposição <em>in</em>.</li>
+              <li><strong>❌ exhibition</strong> → <strong>✅ talk</strong><br>No áudio, o evento não era uma exposição, e sim uma palestra / conversa sobre o novo livro da fotógrafa.</li>
+              <li><strong>❌ seven afternoon</strong> → <strong>✅ three thirty / at nine thirty</strong><br>Na escuta, atenção redobrada a horários. O áudio trazia horas específicas, e o foco era identificar com precisão.</li>
+              <li><strong>play in the park</strong> apareceu como tentativa de resposta, mas o mais natural no contexto do áudio foi identificar <strong>a concert in Franklin Park</strong>.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+            <a
+              class="media-btn"
+              href="https://youtu.be/O4na7QqVy4s"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">76%</span></td>
+                <td class="talk-time">~38 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Lorena</span></td>
+                <td><span class="talk-percent">24%</span></td>
+                <td class="talk-time">~12 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa (como combinado em aula):</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Lembrar de ler o pós-aula de 2 a 3x na semana.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
